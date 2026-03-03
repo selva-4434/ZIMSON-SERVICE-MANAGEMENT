@@ -13,6 +13,7 @@ import SRFForm from './pages/SRFForm';
 import EstimateApproval from './pages/EstimateApproval';
 import TechnicianPanel from './pages/TechnicianPanel';
 import HOProcessing from './pages/HOProcessing';
+import HOUserPanel from './pages/HOUserPanel';
 import Invoice from './pages/Invoice';
 
 // Customer
@@ -46,6 +47,9 @@ import Purchase from './pages/purchase/Purchase';
 // Warranty
 import Warranty from './pages/Warranty';
 
+// Sale
+import { SaleSpareInward, SaleSpareTransfer } from './pages/SaleModule';
+
 // 404
 import NotFound from './pages/NotFound';
 
@@ -76,6 +80,7 @@ export default function App() {
             <Route path="/estimate/:id" element={<EstimateApproval />} />
             <Route path="/technician" element={<TechnicianPanel />} />
             <Route path="/ho-processing" element={<HOProcessing />} />
+            <Route path="/ho-user-panel" element={<HOUserPanel />} />
             <Route path="/invoice" element={<Invoice />} />
             <Route path="/invoice/:id" element={<Invoice />} />
 
@@ -112,6 +117,10 @@ export default function App() {
 
             {/* Warranty */}
             <Route path="/warranty" element={<Warranty />} />
+
+            {/* Sale */}
+            <Route path="/sale/spare-inward" element={<SaleSpareInward />} />
+            <Route path="/sale/spare-transfer" element={<SaleSpareTransfer />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

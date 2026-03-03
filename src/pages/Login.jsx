@@ -7,16 +7,35 @@ import './Login.css';
 
 const DEMO_ACCOUNTS = [
     { role: 'admin', email: 'admin@zimson.com', password: 'admin123', name: 'Admin Kumar', color: '#1A3C6E' },
-    { role: 'store', email: 'store@zimson.com', password: 'store123', name: 'Store Staff', color: '#0369a1' },
+    { role: 'agent', email: 'agent@zimson.com', password: 'agent123', name: 'Agent User', color: '#b45309' },
+    { role: 'store', email: 'store@zimson.com', password: 'store123', name: 'Store User', color: '#0369a1' },
     { role: 'technician', email: 'tech@zimson.com', password: 'tech123', name: 'Ravi Kumar', color: '#7c3aed' },
-    { role: 'ho', email: 'ho@zimson.com', password: 'ho123', name: 'HO Manager', color: '#0891b2' },
+    { role: 'ho', email: 'ho@zimson.com', password: 'ho123', name: 'Manager', color: '#0891b2' },
     { role: 'accounts', email: 'accounts@zimson.com', password: 'acc123', name: 'Accounts User', color: '#16a34a' },
     { role: 'receptionist', email: 'reception@zimson.com', password: 'rec123', name: 'Receptionist', color: '#d97706' },
+    { role: 'hoUser', email: 'houser@zimson.com', password: 'houser123', name: 'HO User', color: '#9333ea' },
 ];
 
 const ROLE_LABELS = {
-    admin: 'HO Admin', store: 'Store Staff', technician: 'Technician',
-    ho: 'HO Manager', accounts: 'Accounts', receptionist: 'Receptionist',
+    admin: 'HO Admin',
+    agent: 'Agent',
+    store: 'Store User',
+    technician: 'Technician',
+    ho: 'Manager',
+    accounts: 'Accounts',
+    receptionist: 'Receptionist',
+    hoUser: 'HO User',
+};
+
+const ROLE_DESCRIPTIONS = {
+    admin: 'Full system access',
+    agent: 'Super user — full access',
+    store: 'Store-level operations',
+    technician: 'Repair & workshop',
+    ho: 'Head office operations',
+    accounts: 'Financial management',
+    receptionist: 'Customer intake',
+    hoUser: 'HO workflow panel',
 };
 
 export default function Login() {
@@ -139,7 +158,10 @@ export default function Login() {
                             {DEMO_ACCOUNTS.map(a => (
                                 <button key={a.role} className="demo-btn" onClick={() => fillDemo(a)} style={{ '--demo-color': a.color }} type="button">
                                     <span className="demo-dot" />
-                                    {ROLE_LABELS[a.role]}
+                                    <span className="demo-btn-content">
+                                        <span className="demo-btn-role">{ROLE_LABELS[a.role]}</span>
+                                        <span className="demo-btn-desc">{ROLE_DESCRIPTIONS[a.role]}</span>
+                                    </span>
                                 </button>
                             ))}
                         </div>

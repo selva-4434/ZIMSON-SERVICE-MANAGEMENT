@@ -1,0 +1,156 @@
+/* SRFTimeline — premium vertical timeline styles */
+
+.srf-timeline {
+    padding: 4px 0;
+}
+
+.srf-timeline-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-light, #e5e7eb);
+}
+
+.srf-timeline-sr {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--primary, #1A3C6E);
+    background: var(--primary-50, #eff6ff);
+    padding: 4px 12px;
+    border-radius: 8px;
+    letter-spacing: 0.02em;
+}
+
+.srf-timeline-current {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.01em;
+}
+
+.srf-timeline-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.srf-timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+    padding-bottom: 24px;
+    animation: timelineFadeIn 0.4s ease both;
+}
+
+.srf-timeline-item--last {
+    padding-bottom: 4px;
+}
+
+@keyframes timelineFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.srf-timeline-item:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.srf-timeline-item:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.srf-timeline-item:nth-child(3) {
+    animation-delay: 0.19s;
+}
+
+.srf-timeline-item:nth-child(4) {
+    animation-delay: 0.26s;
+}
+
+.srf-timeline-item:nth-child(5) {
+    animation-delay: 0.33s;
+}
+
+.srf-timeline-item:nth-child(6) {
+    animation-delay: 0.40s;
+}
+
+.srf-timeline-line {
+    position: absolute;
+    left: 21px;
+    top: 44px;
+    width: 2px;
+    bottom: 0;
+    background: linear-gradient(to bottom, var(--border, #d1d5db), transparent);
+}
+
+.srf-timeline-bubble {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    position: relative;
+    z-index: 1;
+    transition: transform 0.15s;
+}
+
+.srf-timeline-bubble:hover {
+    transform: scale(1.08);
+}
+
+.srf-timeline-content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 4px;
+}
+
+.srf-timeline-status {
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+}
+
+.srf-timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.srf-timeline-date,
+.srf-timeline-actor {
+    font-size: 0.76rem;
+    color: var(--text-secondary, #6b7280);
+    background: var(--surface-2, #f9fafb);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.srf-timeline-note {
+    font-size: 0.8rem;
+    color: var(--text-secondary, #6b7280);
+    background: var(--surface-2, #f9fafb);
+    border-left: 3px solid var(--border, #d1d5db);
+    padding: 6px 10px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 4px;
+    line-height: 1.5;
+}

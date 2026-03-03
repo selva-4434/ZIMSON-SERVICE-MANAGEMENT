@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { mockSRs, REGIONS } from '../services/mockData';
 import SRTable from '../components/tables/SRTable';
-import { RiAddLine, RiFilterLine, RiSearchLine } from 'react-icons/ri';
+import SRFTimeline from '../components/common/SRFTimeline';
+import { RiAddLine, RiFilterLine, RiSearchLine, RiTimeLine, RiCloseLine } from 'react-icons/ri';
+import StatusBadge from '../components/common/StatusBadge';
 
 const STATUS_OPTS = ['All', 'New', 'Pending Approval', 'In Progress', 'Completed', 'Closed'];
 
@@ -11,6 +13,7 @@ export default function SRList() {
     const [search, setSearch] = useState('');
     const [statusFilter, setStatusFilter] = useState('All');
     const [regionFilter, setRegionFilter] = useState('All');
+    const [timelineSR, setTimelineSR] = useState(null);
 
     const filtered = mockSRs.filter(sr => {
         const matchSearch = !search ||
@@ -63,8 +66,55 @@ export default function SRList() {
                 </div>
             </div>
 
-            <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-                <SRTable srs={filtered} />
+            <div style={{ display: 'grid', gridTemplateColumns: timelineSR ? '1fr 380px' : '1fr', gap: 20, transition: 'grid-template-columns 0.25s' }}>
+                <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+                    <SRTable srs={filtered} onView={sr => setTimelineSR(sr === timelineSR ? null : sr)} />
+                </div>
+
+                {/* Timeline Panel */}
+                {timelineSR && (
+                    <div className="card" style={{ padding: 0, overflow: 'hidden', alignSelf: 'start', position: 'sticky', top: 20 }}>
+                        {/* Panel Header */}
+                        <div style={{
+                            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                            padding: '14px 18px', borderBottom: '1px solid var(--border)',
+                            background: 'linear-gradient(135deg, var(--primary) 0%, #1e4d9e 100%)',
+                        }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                                <RiTimeLine style={{ color: '#fff', fontSize: '1.1rem' }} />
+                                <span style={{ color: '#fff', fontWeight: 700, fontSize: '0.9rem' }}>SR Timeline</span>
+                            </div>
+                            <button
+                                onClick={() => setTimelineSR(null)}
+                                style={{ background: 'rgba(255,255,255,0.15)', border: 'none', borderRadius: 6, padding: '4px 8px', cursor: 'pointer', color: '#fff', display: 'flex', alignItems: 'center' }}
+                            >
+                                <RiCloseLine />
+                            </button>
+                        </div>
+
+                        {/* SR Info Strip */}
+                        <div style={{ padding: '12px 18px', background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                                <div>
+                                    <div style={{ fontWeight: 700, fontSize: '0.82rem', color: 'var(--primary)' }}>{timelineSR.srNumber}</div>
+                                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 2 }}>
+                                        {timelineSR.customer?.name} • {timelineSR.brand} {timelineSR.model}
+                                    </div>
+                                </div>
+                                <StatusBadge status={timelineSR.status} size="sm" />
+                            </div>
+                        </div>
+
+                        {/* Timeline */}
+                        <div style={{ padding: '20px 18px', maxHeight: 500, overflowY: 'auto' }}>
+                            <SRFTimeline
+                                timeline={timelineSR.timeline}
+                                srNumber={timelineSR.srNumber}
+                                currentStatus={timelineSR.status}
+                            />
+                        </div>
+                    </div>
+                )}
             </div>
         </div>
     );
